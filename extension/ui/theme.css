@@ -1,0 +1,108 @@
+/* Sandstone, dark ink and terracotta, in light and dark. */
+
+@font-face {
+  font-family: 'Check Serif';
+  src: url('../fonts/newsreader-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  unicode-range: U+0000-05FF, U+1E00-2BFF;
+}
+@font-face {
+  font-family: 'Check Serif';
+  src: url('../fonts/amiri-arabic-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  size-adjust: 112%;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Check Sans';
+  src: url('../fonts/figtree-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 900;
+  unicode-range: U+0000-05FF, U+1E00-2BFF;
+}
+@font-face {
+  font-family: 'Check Sans';
+  src: url('../fonts/noto-naskh-arabic-arabic-wght-normal.woff2') format('woff2');
+  font-weight: 400 700;
+  size-adjust: 104%;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+:root {
+  color-scheme: light dark;
+  --canvas: light-dark(#f4efe6, #1c1917);
+  --panel: light-dark(#eae2d4, #2a2420);
+  --ink: light-dark(#1c1917, #f4efe6);
+  --muted: light-dark(#5c5147, #c9bdac);
+  --line: light-dark(rgb(28 25 23 / 0.18), rgb(244 239 230 / 0.2));
+  --accent-text: light-dark(#91450a, #e88c54);
+  --dot: light-dark(#e05d44, #e88c54);
+  --serif: 'Check Serif', Georgia, serif;
+  --sans: 'Check Sans', system-ui, sans-serif;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 1rem/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere;
+}
+:lang(ar) { line-height: 1.75; }
+
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; font-weight: inherit; }
+ul { list-style: none; }
+h1, h2 { font-family: var(--serif); font-weight: 400; text-wrap: balance; }
+p { text-wrap: pretty; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: start;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.75rem;
+  padding: 0.35rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  &:hover { background: var(--panel); }
+  &.primary { background: var(--ink); border-color: var(--ink); color: var(--canvas); }
+  &.primary:hover { background: color-mix(in oklab, var(--ink) 88%, var(--canvas)); }
+}
+.code {
+  display: block;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.5rem;
+  background: var(--panel);
+  font: 0.8125rem/1.6 var(--mono);
+  white-space: pre-wrap;
+}
+.unseen {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[hidden] { display: none !important; }
+
+/* Forced colours drop backgrounds, so the filled mark needs its own colour. */
+@media (forced-colors: active) {
+  .button.primary { border: 2px solid ButtonText; }
+}

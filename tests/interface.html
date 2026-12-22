@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Interface tests</title>
+<style>
+body { font: 15px/1.5 system-ui; margin: 24px; }
+.fail { color: #b00020; font-weight: 600; }
+iframe { position: fixed; inset: 0 auto auto 0; width: 900px; height: 700px; opacity: 0; pointer-events: none; }
+#panel { width: 380px; inset-inline-start: 900px; }
+</style>
+</head>
+<body>
+<h1 id="summary">Running…</h1>
+<ol id="results"></ol>
+<iframe id="page" title="Page"></iframe>
+<iframe id="panel" title="Panel"></iframe>
+<iframe id="paper" title="Report"></iframe>
+<script type="module" src="interface.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html, body { margin: 0; background: transparent } svg { display: block; width: 100vw; height: 100vh }</style>
+<script>
+/* The toolbar icon: the same mark as in extension/ui/name.js, heavier at 16 and 32 pixels.
+   Make the files with:  swift tools/make-icons.swift   while tools/serve.mjs is running. */
+const isTiny = innerWidth <= 32
+/* The store wants clear space around its 128-pixel icon: a 96-pixel square inside. */
+const box = innerWidth >= 128 ? '-5.33 -5.33 58.67 58.67' : '0 0 48 48'
+document.write(`<svg viewBox="${box}" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="2" y="2" width="44" height="44" rx="11" fill="#1C1917"/>
+<path d="${isTiny ? 'M11 18Q13 26.5 21 26.5Q30 26.5 37.5 11' : 'M12.5 19Q14.5 26.5 21.5 26.5Q29.5 26.5 36.5 12.5'}" stroke="#F4EFE6" stroke-width="${isTiny ? 5.6 : 4.4}" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="22.5" cy="36" r="${isTiny ? 4.2 : 3.4}" fill="#E88C54"/>
+</svg>`)
+</script>

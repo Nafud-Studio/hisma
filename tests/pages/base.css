@@ -1,0 +1,4 @@
+/* Shared by the test pages. Newsreader has no Arabic letters; Noto Naskh Arabic does. */
+@font-face { font-family: 'Test Latin'; src: url('/extension/fonts/newsreader-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Test Naskh'; src: url('/extension/fonts/noto-naskh-arabic-arabic-wght-normal.woff2') format('woff2'); font-weight: 400 700; }
+body { font: 18px/1.8 'Test Latin', 'Test Naskh', serif; max-width: 640px; margin: 24px auto; padding: 0 16px; }

@@ -1,0 +1,127 @@
+body { min-block-size: 100dvh; display: flex; flex-direction: column; }
+
+/* ── Header: lines of text. They move to the right margin, where Arabic starts, when a check ends. ── */
+.top { flex: none; padding-block-end: 1.1rem; background: var(--panel); border-block-end: 1px solid var(--line); margin-block-end: 1.1rem; }
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem 0.9rem;
+}
+.name { display: flex; align-items: center; gap: 0.5rem; font: 1.25rem/1.4 var(--serif); }
+.name { min-inline-size: 0; }
+.words { display: grid; line-height: 1.3; }
+.words small { font: 0.8125rem/1.5 var(--sans); color: var(--muted); }
+.logo { flex: none; }
+.logo svg { display: block; inline-size: 2.1rem; block-size: 2.1rem; }
+.mark-dot { fill: var(--dot); }
+.language {
+  min-block-size: 2.25rem;
+  padding-inline: 0.8rem;
+  flex: none;
+  border: 1px solid color-mix(in oklab, var(--ink) 35%, transparent);
+  border-radius: 99px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  &:hover { background: color-mix(in oklab, var(--ink) 10%, transparent); }
+}
+/* Always right to left, whatever language the panel is in: this is the Arabic being put right. */
+.lines {
+  direction: rtl;
+  display: grid;
+  gap: 0.45rem;
+  padding-inline: 1rem;
+  i { block-size: 0.3rem; border-radius: 99px; background: var(--ink); opacity: 0.8; }
+  i:nth-child(1) { inline-size: 78%; }
+  i:nth-child(2) { inline-size: 56%; }
+  i:nth-child(3) { inline-size: 34%; background: var(--dot); opacity: 1; }
+  [data-state='checking'] & {
+    i:nth-child(1) { translate: -12% 0; }
+    i:nth-child(2) { translate: -64% 0; }
+    i:nth-child(3) { translate: -96% 0; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    i { transition: translate 620ms cubic-bezier(0.22, 1, 0.36, 1); }
+    i:nth-child(2) { transition-delay: 60ms; }
+    i:nth-child(3) { transition-delay: 120ms; }
+  }
+}
+
+/* ── Results ───────────────────────────────────────────────────────────────── */
+main { flex: 1; padding: 0.25rem 1rem 1.5rem; }
+.summary { display: grid; gap: 0.3rem; padding-block-end: 1.25rem; }
+.summary h1 { font-size: 1.75rem; line-height: 1.25; &:lang(ar) { line-height: 1.5; } }
+.summary p { color: var(--muted); }
+.address { font-size: 0.875rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+section { padding-block: 1.1rem 0.4rem; border-block-start: 1px solid var(--line); }
+section > h2 { font-size: 1.25rem; line-height: 1.4; }
+.hint { color: var(--muted); font-size: 0.875rem; padding-block-end: 0.4rem; }
+
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding-block: 0.65rem;
+  &:hover .label { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+}
+.label { font-weight: 600; }
+/* Filled for a problem, an open ring for something to check. */
+.mark {
+  flex: none;
+  inline-size: 0.7rem;
+  block-size: 0.7rem;
+  border: 2px solid var(--accent-text);
+  border-radius: 50%;
+  [data-level='problem'] & { background: var(--accent-text); }
+  @media (forced-colors: active) { [data-level='problem'] & { background: CanvasText; forced-color-adjust: none; } }
+}
+.leader {
+  flex: 1;
+  min-inline-size: 1.25rem;
+  block-size: 0.5em;
+  background: radial-gradient(circle, currentColor 1px, transparent 1.4px) 0 100% / 8px 4px repeat-x;
+  opacity: 0.5;
+}
+.count { flex: none; color: var(--muted); font-size: 0.875rem; }
+
+.details { padding: 0.15rem 0 1.1rem; padding-inline-start: 1.3rem; display: grid; gap: 0.9rem; }
+.details h4 { margin: 0; font-size: 0.8125rem; font-weight: 600; color: var(--accent-text); }
+.fact { font-weight: 600; }
+
+.place {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  &:hover { background: var(--panel); }
+  &[aria-current='true'] { border-color: var(--accent-text); background: var(--panel); box-shadow: inset 0 0 0 1px var(--accent-text); }
+}
+.places { display: grid; gap: 0.4rem; padding-block-start: 0.3rem; }
+.quote { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.meta { display: block; color: var(--muted); font-size: 0.8125rem; }
+.compare { display: grid; grid-template-columns: auto 1fr; gap: 0 0.75rem; font-size: 0.9375rem; }
+.compare span { color: var(--muted); }
+.compare bdi { text-align: end; font-variant-numeric: tabular-nums; }
+.place-note { color: var(--accent-text); font-size: 0.875rem; padding-block: 0.3rem; }
+.more { min-block-size: 2.75rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.3em; }
+
+.groups { display: flex; flex-wrap: wrap; gap: 0.1rem 1.1rem; color: var(--muted); font-size: 0.9375rem; padding-block-end: 0.75rem; }
+.coverage { color: var(--muted); font-size: 0.875rem; display: grid; gap: 0.35rem; }
+
+.actions {
+  position: sticky;
+  inset-block-end: 0;
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  background: var(--canvas);
+  border-block-start: 1px solid var(--line);
+  .button { flex: 1; }
+  &:not(:has(.button:not([hidden]))) { display: none; }
+}

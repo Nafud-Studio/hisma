@@ -1,0 +1,65 @@
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  max-inline-size: 50rem;
+  margin: 1.5rem auto 0;
+  padding-inline: 1.25rem;
+  #language { margin-inline-start: auto; }
+}
+.sheet { max-inline-size: 50rem; margin: 0 auto; padding: 1.75rem 1.25rem 3rem; }
+.heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block-end: 1rem; }
+.heading h1 { font-size: 2.25rem; line-height: 1.3; }
+.by { display: flex; align-items: center; gap: 0.5rem; flex: none; font: 1.125rem/1.4 var(--serif); }
+.words { display: grid; line-height: 1.35; }
+.words small { font: 0.8125rem/1.5 var(--sans); color: var(--muted); }
+.by svg { inline-size: 2.25rem; block-size: 2.25rem; }
+.mark-dot { fill: var(--dot); }
+
+.facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 1.5rem;
+  padding-block: 0.9rem;
+  border-block: 1px solid var(--line);
+  dt { color: var(--muted); }
+  dd { min-inline-size: 0; }
+}
+h2 { font-size: 1.5rem; line-height: 1.4; padding-block: 1.4rem 0.1rem; }
+.hint { color: var(--muted); font-size: 0.9375rem; padding-block-end: 0.3rem; }
+.finding { padding-block: 0.9rem; border-block-start: 1px solid var(--line); break-inside: avoid; }
+.finding h3 { display: flex; align-items: baseline; gap: 0.6rem; font-weight: 700; font-size: 1.0625rem; }
+.leader {
+  flex: 1;
+  min-inline-size: 1.25rem;
+  block-size: 0.5em;
+  background: radial-gradient(circle, currentColor 1px, transparent 1.4px) 0 100% / 8px 4px repeat-x;
+  opacity: 0.5;
+}
+.count { flex: none; font-weight: 400; color: var(--muted); font-size: 0.9375rem; }
+.finding b { font-weight: 600; color: var(--accent-text); }
+.examples { color: var(--muted); font-size: 0.9375rem; }
+.examples li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.finding .code { margin-block-start: 0.4rem; }
+.groups { display: flex; flex-wrap: wrap; gap: 0.1rem 1.25rem; }
+.notes { margin-block-start: 1.5rem; padding-block-start: 0.9rem; border-block-start: 1px solid var(--line); color: var(--muted); font-size: 0.875rem; }
+
+/* On paper: dark ink on white, and tight enough for one page in most cases. */
+@media print {
+  @page { size: A4; margin: 13mm 14mm; }
+  :root { color-scheme: light; --canvas: #fff; --panel: #f4efe6; }
+  html { font-size: 9pt; print-color-adjust: exact; }
+  .tools { display: none; }
+  .sheet { max-inline-size: none; padding: 0; }
+  .heading { padding-block-end: 0.5rem; }
+  .heading h1 { font-size: 1.9rem; }
+  .facts { padding-block: 0.5rem; gap: 0 1.5rem; }
+  h2 { font-size: 1.3rem; padding-block-start: 0.7rem; break-after: avoid; }
+  .finding { padding-block: 0.4rem; }
+  .hint { break-after: avoid; }
+  .fix { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.75rem; }
+  .finding .code { padding: 0 0.45rem; margin: 0; font-size: 0.75rem; }
+  .notes { margin-block-start: 0.7rem; padding-block-start: 0.5rem; }
+  :lang(ar) { line-height: 1.6; }
+}

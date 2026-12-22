@@ -1,0 +1,6 @@
+{
+  "name": { "message": "Hisma: Arabic website checker" },
+  "shortName": { "message": "Hisma" },
+  "description": { "message": "Checks how any web page shows Arabic: direction, fonts, joined letters, phone numbers and cut-off text. Nothing leaves your browser." },
+  "action": { "message": "Hisma: check the Arabic on this page" }
+}
